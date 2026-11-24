@@ -206,7 +206,10 @@ function convert(){
 var timer = null;
 pasteBox.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(convert, 150); });
 document.getElementById("btnClear").addEventListener("click", function(){
+  clearTimeout(timer);
   results = []; pasteBox.value = ""; document.getElementById("fname").value = "";
+  document.getElementById("out").innerHTML = "";        // 결과 표 완전 삭제
+  document.getElementById("copyMsg").textContent = "";
   document.getElementById("result").hidden = true; pasteBox.focus();
 });
 
