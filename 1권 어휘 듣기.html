@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1권 어휘 듣기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* VOICE: 이어폰 꽂고 출퇴근길에 흘려듣는 단어장
+   IDEA: 어학 카세트 — 한 단어씩 앞뒤 면을 읽어 주는 테이프
+   PICTURE: 화면 가운데 큰 단어 카드(한국어 / 일본어)와 진행 막대
+   COLOUR and TYPE: 쪽빛 띠 + 흰 카드 + 주홍 포인트 / Noto Sans KR + Zen Maru Gothic
+   LAYOUT: 시작 화면(순서 선택) → 재생 화면(카드·진행·조작) — 폰 기준 한 열 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10132a);--band:light-dark(#22306e,#1a2250);--bandink:#fff;
+  --card:light-dark(#ffffff,#1b2040);--ink:light-dark(#151a33,#eceefa);--muted:light-dark(#5d6380,#a2a8c6);
+  --line:light-dark(#d9dcea,#323a66);--indigo:light-dark(#22306e,#9fb0ff);--soft:light-dark(#eef0fa,#252c55);
+  --red:light-dark(#d8432c,#ff8a76);
+  --kr:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",var(--kr)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--kr);overflow-x:clip;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+header{background:var(--band);color:var(--bandink);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left))}
+.hin{max-width:560px;margin:0 auto}
+h1{font-size:22px;line-height:1.2;margin:0 0 2px;font-weight:800}
+.sub{font-size:14px;opacity:.8}
+main{max-width:560px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 0;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:84px;padding:16px 18px;border:0;border-radius:14px;background:var(--indigo);color:var(--bg);font:inherit;text-align:left;cursor:pointer}
+.big b{font-size:19px}.big span{font-size:14px;opacity:.85}
+.big.alt{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)}
+button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.label{font-size:14px;color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 14px var(--kr);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:var(--bg);font-weight:700}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--indigo);transition:width .3s}
+.cardw{position:relative}
+.rings{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:center;gap:40px}
+.rings i{width:12px;height:12px;border:2px solid var(--line);border-radius:50%;background:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 20px 26px;box-shadow:0 6px 0 -2px var(--soft),0 7px 0 -1px var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-height:250px;justify-content:center}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--indigo)}
+.side{display:flex;flex-direction:column;gap:2px;opacity:.35;transition:opacity .2s}
+.side.on{opacity:1}
+.side small{font-size:12px;color:var(--muted)}
+.ko{font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.3}
+.ja{font-family:var(--jp);font-size:clamp(30px,9vw,42px);font-weight:700;line-height:1.3;color:var(--indigo)}
+.ctl{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border:0;border-radius:12px;background:var(--indigo);color:var(--bg);font:700 17px var(--kr);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)}
+.note{font-size:14px;color:var(--muted)}
+.warn{color:var(--red);font-size:14px}
+@media (prefers-reduced-motion:reduce){.fill,.side{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <h1>1권 어휘 듣기</h1>
+  <div class="sub" id="sub">다이스키 1권 단어 199개를 자동으로 이어서 읽어 줘요</div>
+</div></header>
+<main id="main"></main>
+<script>
+const WORDS = [{"j": "わたし", "m": "나, 저", "l": 3}, {"j": "あなた", "m": "당신", "l": 3}, {"j": "がくせい", "m": "학생", "l": 3}, {"j": "かいしゃいん", "m": "회사원", "l": 3}, {"j": "せんせい", "m": "선생, 선생님", "l": 3}, {"j": "いしゃ", "m": "의사", "l": 3}, {"j": "かんこくじん", "m": "한국인", "l": 3}, {"j": "にほんじん", "m": "일본인", "l": 3}, {"j": "ちゅうごくじん", "m": "중국인", "l": 3}, {"j": "ぎんこういん", "m": "은행원", "l": 3}, {"j": "しゅふ", "m": "주부", "l": 3}, {"j": "ぐんじん", "m": "군인", "l": 3}, {"j": "だいがくいんせい", "m": "대학원생", "l": 3}, {"j": "だいがくせい", "m": "대학생", "l": 3}, {"j": "かいしゃ", "m": "회사", "l": 3}, {"j": "かいいん", "m": "회원", "l": 3}, {"j": "しゃいん", "m": "사원", "l": 3}, {"j": "しゃかい", "m": "사회", "l": 3}, {"j": "ほん", "m": "책", "l": 4}, {"j": "かばん", "m": "가방", "l": 4}, {"j": "しんぶん", "m": "신문", "l": 4}, {"j": "じしょ", "m": "사전", "l": 4}, {"j": "にほんご", "m": "일본어", "l": 4}, {"j": "かんこくご", "m": "한국어", "l": 4}, {"j": "だれ", "m": "누구", "l": 4}, {"j": "ともだち", "m": "친구", "l": 4}, {"j": "めがね", "m": "안경", "l": 4}, {"j": "えんぴつ", "m": "연필", "l": 4}, {"j": "いす", "m": "의자", "l": 4}, {"j": "かさ", "m": "우산", "l": 4}, {"j": "くつ", "m": "신발, 구두", "l": 4}, {"j": "とけい", "m": "시계", "l": 4}, {"j": "つくえ", "m": "책상", "l": 4}, {"j": "でんわ", "m": "전화", "l": 4}, {"j": "ざっし", "m": "잡지", "l": 4}, {"j": "もの", "m": "물건", "l": 4}, {"j": "ほんしゃ", "m": "본사", "l": 4}, {"j": "ほんもの", "m": "진품", "l": 4}, {"j": "ちかく", "m": "근처", "l": 5}, {"j": "いま", "m": "지금", "l": 5}, {"j": "なんじ", "m": "몇 시", "l": 5}, {"j": "ごぜん", "m": "오전", "l": 5}, {"j": "ごご", "m": "오후", "l": 5}, {"j": "あした", "m": "내일", "l": 5}, {"j": "えいが", "m": "영화", "l": 5}, {"j": "がっこう", "m": "학교", "l": 5}, {"j": "まえ", "m": "전, 앞", "l": 5}, {"j": "ゆうびんきょく", "m": "우체국", "l": 5}, {"j": "ぎんこう", "m": "은행", "l": 5}, {"j": "かいぎ", "m": "회의", "l": 5}, {"j": "あと", "m": "후, 나중", "l": 5}, {"j": "しょくじ", "m": "식사", "l": 5}, {"j": "やくそく", "m": "약속", "l": 5}, {"j": "とても", "m": "매우, 아주", "l": 5}, {"j": "ちゅうがくせい", "m": "중학생", "l": 5}, {"j": "しょうがくせい", "m": "초등학생", "l": 5}, {"j": "でんわばんごう", "m": "전화번호", "l": 5}, {"j": "たんじょうび", "m": "생일", "l": 6}, {"j": "なんがつ", "m": "몇 월", "l": 6}, {"j": "なんにち", "m": "며칠", "l": 6}, {"j": "なんようび", "m": "무슨 요일", "l": 6}, {"j": "きのう", "m": "어제", "l": 6}, {"j": "きょう", "m": "오늘", "l": 6}, {"j": "せんしゅう", "m": "지난주", "l": 6}, {"j": "こんしゅう", "m": "이번주", "l": 6}, {"j": "らいしゅう", "m": "다음주", "l": 6}, {"j": "きょねん", "m": "작년, 지난해", "l": 6}, {"j": "ことし", "m": "올해", "l": 6}, {"j": "らいねん", "m": "내년, 다음해", "l": 6}, {"j": "なつやすみ", "m": "여름방학, 여름휴가", "l": 6}, {"j": "ふゆやすみ", "m": "겨울방학, 겨울휴가", "l": 6}, {"j": "まつり", "m": "축제", "l": 6}, {"j": "あさって", "m": "모레", "l": 6}, {"j": "だいがく", "m": "대학", "l": 6}, {"j": "にちようび", "m": "일요일", "l": 6}, {"j": "げつようび", "m": "월요일", "l": 6}, {"j": "かようび", "m": "화요일", "l": 6}, {"j": "すいようび", "m": "수요일", "l": 6}, {"j": "もくようび", "m": "목요일", "l": 6}, {"j": "きんようび", "m": "금요일", "l": 6}, {"j": "どようび", "m": "토요일", "l": 6}, {"j": "ほんぶん", "m": "본문", "l": 6}, {"j": "さくぶん", "m": "작문", "l": 6}, {"j": "ぶんがく", "m": "문학", "l": 6}, {"j": "ぶんか", "m": "문화", "l": 6}, {"j": "てんいん", "m": "점원", "l": 7}, {"j": "ぜんぶ", "m": "전부", "l": 7}, {"j": "しゅみ", "m": "취미", "l": 7}, {"j": "えいご", "m": "영어", "l": 7}, {"j": "みせ", "m": "가게", "l": 7}, {"j": "ちょっと", "m": "좀, 약간", "l": 7}, {"j": "たかい", "m": "비싸다", "l": 7}, {"j": "いい", "m": "좋다", "l": 7}, {"j": "やすい", "m": "싸다", "l": 7}, {"j": "かわいい", "m": "귀엽다", "l": 7}, {"j": "しょくどう", "m": "식당", "l": 7}, {"j": "りょうり", "m": "요리", "l": 7}, {"j": "かいしょく", "m": "회식", "l": 7}, {"j": "しょくりょう", "m": "식료", "l": 7}, {"j": "べんきょう", "m": "공부", "l": 8}, {"j": "てんき", "m": "날씨", "l": 8}, {"j": "さいきん", "m": "최근", "l": 8}, {"j": "へや", "m": "방", "l": 8}, {"j": "おいしい", "m": "맛있다", "l": 8}, {"j": "まずい", "m": "맛없다", "l": 8}, {"j": "ひろい", "m": "넓다", "l": 8}, {"j": "せまい", "m": "좁다", "l": 8}, {"j": "むずかしい", "m": "어렵다", "l": 8}, {"j": "やさしい", "m": "쉽다", "l": 8}, {"j": "おもしろい", "m": "재미있다", "l": 8}, {"j": "あまり", "m": "별로", "l": 8}, {"j": "ちゅうごくご", "m": "중국어", "l": 8}, {"j": "やさしい", "m": "자상하다, 상냥하다", "l": 8}, {"j": "りんご", "m": "사과", "l": 8}, {"j": "みかん", "m": "귤", "l": 8}, {"j": "せがたかい", "m": "키가 크다", "l": 8}, {"j": "せがひくい", "m": "키가 작다", "l": 8}, {"j": "りょこう", "m": "여행", "l": 8}, {"j": "はる", "m": "봄", "l": 8}, {"j": "なつ", "m": "여름", "l": 8}, {"j": "あき", "m": "가을", "l": 8}, {"j": "ふゆ", "m": "겨울", "l": 8}, {"j": "あたたかい", "m": "따뜻하다", "l": 8}, {"j": "あつい", "m": "덥다", "l": 8}, {"j": "すずしい", "m": "서늘하다, 시원하다", "l": 8}, {"j": "さむい", "m": "춥다", "l": 8}, {"j": "あたらしい", "m": "새롭다", "l": 8}, {"j": "ふるい", "m": "오래되다", "l": 8}, {"j": "くるま", "m": "차, 자동차", "l": 8}, {"j": "あかい", "m": "빨갛다", "l": 8}, {"j": "おおきい", "m": "크다", "l": 8}, {"j": "ちいさい", "m": "작다", "l": 8}, {"j": "たのしい", "m": "즐겁다", "l": 8}, {"j": "かみ", "m": "머리카락", "l": 8}, {"j": "ながい", "m": "길다", "l": 8}, {"j": "みじかい", "m": "짧다", "l": 8}, {"j": "いちばん", "m": "가장, 제일", "l": 8}, {"j": "なかがいい", "m": "사이가 좋다", "l": 8}, {"j": "むし", "m": "무시", "l": 8}, {"j": "むり", "m": "무리", "l": 8}, {"j": "むりょう", "m": "무료", "l": 8}, {"j": "むち", "m": "무지", "l": 8}, {"j": "はじめて", "m": "처음", "l": 8}, {"j": "すきだ", "m": "좋아하다", "l": 9}, {"j": "じょうずだ", "m": "잘하다, 능숙하다", "l": 9}, {"j": "すいえい", "m": "수영", "l": 9}, {"j": "ほう", "m": "쪽, 편", "l": 9}, {"j": "しゃしん", "m": "사진", "l": 9}, {"j": "しあい", "m": "시합", "l": 9}, {"j": "こうつう", "m": "교통", "l": 9}, {"j": "べんりだ", "m": "편리하다", "l": 9}, {"j": "ふべんだ", "m": "불편하다", "l": 9}, {"j": "とし", "m": "도시", "l": 9}, {"j": "りっぱだ", "m": "훌륭하다", "l": 9}, {"j": "しんせつだ", "m": "친절하다", "l": 9}, {"j": "かんたんだ", "m": "간단하다", "l": 9}, {"j": "どんな", "m": "어떤, 어떠한", "l": 9}, {"j": "じょうぶだ", "m": "튼튼하다", "l": 9}, {"j": "らくだ", "m": "편안하다", "l": 9}, {"j": "きれいだ", "m": "예쁘다, 깨끗하다", "l": 9}, {"j": "にぎやかだ", "m": "번화하다", "l": 9}, {"j": "ゆうめいだ", "m": "유명하다", "l": 9}, {"j": "かしゅ", "m": "가수", "l": 9}, {"j": "げんきだ", "m": "건강하다", "l": 9}, {"j": "したしい", "m": "친하다", "l": 9}, {"j": "きらいだ", "m": "싫어하다", "l": 9}, {"j": "どくしょ", "m": "독서", "l": 9}, {"j": "さんぽ", "m": "산책", "l": 9}, {"j": "でんき", "m": "전기", "l": 9}, {"j": "げんき", "m": "건강함", "l": 9}, {"j": "ほんき", "m": "본심, 진심", "l": 9}, {"j": "こうえん", "m": "공원", "l": 10}, {"j": "きょうしつ", "m": "교실", "l": 10}, {"j": "うえ", "m": "위", "l": 10}, {"j": "なか", "m": "안", "l": 10}, {"j": "なんにんぐらい", "m": "몇 명 정도", "l": 10}, {"j": "うけつけ", "m": "접수처, 카운터", "l": 10}, {"j": "なんがい", "m": "몇 층", "l": 10}, {"j": "いっかい", "m": "1층", "l": 10}, {"j": "した", "m": "아래", "l": 10}, {"j": "うしろ", "m": "뒤", "l": 10}, {"j": "あいだ", "m": "사이", "l": 10}, {"j": "みぎ", "m": "오른쪽", "l": 10}, {"j": "ひだり", "m": "왼쪽", "l": 10}, {"j": "よこ", "m": "옆", "l": 10}, {"j": "となり", "m": "옆, 이웃", "l": 10}, {"j": "そば", "m": "옆, 근처", "l": 10}, {"j": "びょういん", "m": "병원", "l": 10}, {"j": "かいぎしつ", "m": "회의실", "l": 10}, {"j": "ほんや", "m": "서점, 책방", "l": 10}, {"j": "はなや", "m": "꽃집, 꽃가게", "l": 10}, {"j": "ねこ", "m": "고양이", "l": 10}, {"j": "ほんだな", "m": "책장", "l": 10}, {"j": "りょうきん", "m": "요금", "l": 10}, {"j": "えき", "m": "역", "l": 10}, {"j": "いえ", "m": "집", "l": 10}, {"j": "かれし", "m": "남자 친구", "l": 10}, {"j": "かのじょ", "m": "여자 친구", "l": 10}, {"j": "こいびと", "m": "애인", "l": 10}];
+{
+const N = WORDS.length;
+const S = {screen: "start", order: "ko", i: 0, rate: 0.9, paused: false, token: 0, phase: -1, err: ""};
+const $ = (id) => document.getElementById(id);
+function el(tag, a, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); } for (const c of kids) if (c != null) e.append(c); return e; }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- 음성: claude.ai에서는 Claude 음성, 파일로 열면 기기 음성 ----------
+let claudeTts = null;
+const hasWeb = typeof window !== "undefined" && "speechSynthesis" in window;
+const HAS_CLAUDE = (() => { try { return typeof claude !== "undefined" && !!claude && typeof claude.use === "function"; } catch { return false; } })();
+if (HAS_CLAUDE) { try { Promise.resolve(claude.use("tts")).then((t) => { claudeTts = t || null; }).catch(() => {}); } catch {} }
+function webSpeak(text, lang) {
+  return new Promise((res) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "ja" ? "ja-JP" : "ko-KR"; u.rate = S.rate;
+    const v = speechSynthesis.getVoices().find((x) => (x.lang || "").toLowerCase().startsWith(lang));
+    if (v) u.voice = v;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 8000 + text.length * 400);
+    speechSynthesis.speak(u);
+  });
+}
+async function speakOne(text, lang) {
+  if (claudeTts) {
+    try { await claudeTts.speak([{text, language: lang, rate: S.rate}]); return; }
+    catch (e) { const c = e && e.code; if (c === "not_granted") claudeTts = null; else { if (c === "rate_limited") await sleep(1500); return; } }
+  }
+  if (hasWeb) return webSpeak(text, lang);
+  throw {code: "no_voice"};
+}
+function stopVoice() { try { if (claudeTts) claudeTts.stop(); } catch {} try { if (hasWeb) speechSynthesis.cancel(); } catch {} }
+
+// ---------- 재생 ----------
+async function run(token) {
+  while (S.token === token && S.i < N) {
+    if (S.paused) { await sleep(200); continue; }
+    const w = WORDS[S.i];
+    const seq = S.order === "ko" ? [["ko", w.m], ["ja", w.j]] : [["ja", w.j], ["ko", w.m]];
+    try {
+      for (let k = 0; k < 2; k++) {
+        if (S.token !== token) return;
+        S.phase = k; render();
+        await speakOne(seq[k][1], seq[k][0]);
+        if (S.token !== token) return;
+        if (S.paused) break;
+        await sleep(k === 0 ? 450 : 900);
+      }
+    } catch (e) {
+      if (S.token !== token) return;
+      S.err = e && e.code === "no_voice" ? "이 기기에서는 음성을 낼 수 없어요. 다른 브라우저(크롬·사파리)에서 열어 주세요." : "음성이 멈췄어요. 다시 시작해 주세요.";
+      S.screen = "start"; render(); return;
+    }
+    if (S.token !== token) return;
+    if (!S.paused) S.i++;
+  }
+  if (S.token === token) { S.screen = "start"; S.i = 0; S.phase = -1; render(); }
+}
+function start(order) {
+  S.order = order; S.i = 0; S.paused = false; S.err = ""; S.screen = "play"; S.phase = -1;
+  if (hasWeb && !claudeTts) { try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch {} }
+  const token = ++S.token; render(); run(token);
+}
+function home() { S.token++; S.paused = false; stopVoice(); S.screen = "start"; S.i = 0; S.phase = -1; render(); }
+function togglePause() { S.paused = !S.paused; if (S.paused) stopVoice(); render(); }
+
+// ---------- 화면 ----------
+function rateSeg() {
+  const seg = el("div", {class: "seg", role: "group", "aria-label": "읽기 속도"});
+  for (const [r, t] of [[0.75, "천천히"], [0.9, "보통"], [1.1, "빠르게"]])
+    seg.append(el("button", {"aria-pressed": String(S.rate === r), onclick: () => { S.rate = r; try { if (claudeTts) claudeTts.setRate(r); } catch {} render(); }, text: t}));
+  return seg;
+}
+function render() {
+  const main = $("main"); main.replaceChildren();
+  if (S.screen === "start") {
+    $("sub").textContent = `다이스키 1권 단어 ${N}개를 자동으로 이어서 읽어 줘요`;
+    if (S.err) main.append(el("div", {class: "warn", text: S.err}));
+    main.append(el("div", {class: "panel"},
+      el("div", {text: "어느 쪽부터 들을까요?"}),
+      el("button", {class: "big", onclick: () => start("ko")}, el("b", {text: "한국어 → 일본어"}), el("span", {text: "예: 시계 → とけい"})),
+      el("button", {class: "big alt", onclick: () => start("ja")}, el("b", {text: "일본어 → 한국어"}), el("span", {text: "예: とけい → 시계"})),
+      el("div", {class: "label", text: "읽기 속도"}), rateSeg(),
+      el("div", {class: "note", text: `${N}개를 1과 순서대로 끝까지 읽고, 다 끝나면 이 화면으로 돌아와요. 가타카나 단어는 빠져 있어요.`})));
+    return;
+  }
+  const w = WORDS[Math.min(S.i, N - 1)];
+  $("sub").textContent = S.order === "ko" ? "한국어 → 일본어 순서로 듣는 중" : "일본어 → 한국어 순서로 듣는 중";
+  const fill = el("div", {class: "fill"}); fill.style.width = ((S.i) / N * 100) + "%";
+  main.append(el("div", {class: "prog"}, el("div", {class: "track"}, fill), el("span", {text: `${Math.min(S.i + 1, N)} / ${N}`})));
+  const koOn = S.order === "ko" ? S.phase >= 0 : S.phase >= 1, jaOn = S.order === "ja" ? S.phase >= 0 : S.phase >= 1;
+  const ko = el("div", {class: "side" + (koOn ? " on" : "")}, el("small", {text: "한국어"}), el("div", {class: "ko", text: w.m}));
+  const ja = el("div", {class: "side" + (jaOn ? " on" : "")}, el("small", {text: "일본어"}), el("div", {class: "ja", lang: "ja", text: w.j}));
+  main.append(el("div", {class: "cardw"}, el("div", {class: "rings", "aria-hidden": "true"}, el("i"), el("i"), el("i")),
+    el("div", {class: "card"}, el("span", {class: "tag", text: `${w.l}과`}), ...(S.order === "ko" ? [ko, ja] : [ja, ko]))));
+  main.append(el("div", {class: "ctl"},
+    el("button", {class: "btn", onclick: togglePause, text: S.paused ? "▶ 계속 듣기" : "❚❚ 잠깐 멈춤"}),
+    el("button", {class: "btn ghost", onclick: home, text: "처음으로"})));
+  main.append(el("div", {class: "label", text: "읽기 속도 (다음 단어부터 적용)"}), rateSeg());
+}
+if (hasWeb) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch {} }
+render();
+}
+</script>
+</body>
+</html>

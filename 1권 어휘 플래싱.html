@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1권 어휘 플래시</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* VOICE: 한 손으로 넘기며 귀로도 확인하는 1권 단어 암기 카드
+   IDEA: 링 단어 카드 + 어학 테이프 — 보기마다 스피커가 달린 카드
+   PICTURE: 가운데 큰 카드(한국어 의미), 아래 4개 보기와 각자의 스피커 버튼
+   COLOUR and TYPE: 쪽빛 띠 + 흰 카드 + 주홍 도장 / Noto Sans KR + Zen Maru Gothic
+   LAYOUT: 상단 띠와 모드 탭, 카드, 보기, 다음 버튼 — 폰 기준 한 열 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10132a);--band:light-dark(#22306e,#1a2250);--bandink:#fff;
+  --card:light-dark(#ffffff,#1b2040);--ink:light-dark(#151a33,#eceefa);--muted:light-dark(#5d6380,#a2a8c6);
+  --line:light-dark(#d9dcea,#323a66);--indigo:light-dark(#22306e,#9fb0ff);--soft:light-dark(#eef0fa,#252c55);
+  --red:light-dark(#d8432c,#ff8a76);--redsoft:light-dark(#fdebe7,#45231f);
+  --ok:light-dark(#1b7f55,#6fd4a3);--oksoft:light-dark(#e4f4ec,#173a2b);
+  --kr:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",var(--kr)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--kr);overflow-x:clip;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+header{background:var(--band);color:var(--bandink);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.hin{max-width:560px;margin:0 auto}
+h1{font-size:22px;line-height:1.2;margin:0 0 2px;font-weight:800}
+.sub{font-size:14px;opacity:.8}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:var(--bandink);opacity:.72;font:500 15px var(--kr);padding:10px 12px 12px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;line-height:20px;text-align:center}
+main{max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 0;display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--indigo);transition:width .25s}
+.cardw{position:relative}
+.rings{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:center;gap:40px;z-index:1}
+.rings i{width:12px;height:12px;border:2px solid var(--line);border-radius:50%;background:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 18px 20px;box-shadow:0 6px 0 -2px var(--soft),0 7px 0 -1px var(--line);display:flex;flex-direction:column;gap:12px;min-height:170px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--indigo)}
+.prompt{font-size:clamp(22px,6vw,28px);font-weight:800;line-height:1.3;text-wrap:balance;margin:0}
+.ask{font-size:14px;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pick{flex:1;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px 10px 14px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pick .L{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--indigo)}
+.pick .t{font-family:var(--jp);font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.spk{flex:none;width:56px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--indigo);cursor:pointer;display:grid;place-items:center}
+.spk svg{width:22px;height:22px}
+.spk.on{background:var(--indigo);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--oksoft)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--redsoft)}.opt.bad .L{background:var(--red);color:#fff}
+.opt.dim .pick{opacity:.55}
+.pick:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.row{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border:0;border-radius:12px;background:var(--indigo);color:var(--bg);font:700 17px var(--kr);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--indigo);border:1.5px solid var(--indigo)}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:var(--oksoft)}.fb.bad{background:var(--redsoft)}
+.fb b{font-size:16px}.fb.ok b{color:var(--ok)}.fb.bad b{color:var(--red)}
+.fb .jp{font-family:var(--jp);font-size:17px}
+.fb .x{font-size:14px;color:var(--muted)}
+.exb{align-self:flex-start;margin-top:4px;border:1.5px solid var(--indigo);background:transparent;color:var(--indigo);border-radius:10px;padding:6px 12px;font:700 14px var(--kr);cursor:pointer;min-height:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.note{font-size:14px;color:var(--muted)}
+.warn{color:var(--red);font-size:14px}
+.score{display:flex;align-items:center;gap:16px}
+.big{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.big span{font-size:22px;color:var(--muted);font-weight:500}
+.stamp{margin-left:auto;font-family:var(--jp);font-weight:700;color:var(--red);border:2.5px solid var(--red);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;transform:rotate(-12deg);font-size:15px}
+h2{font-size:17px;margin:6px 0 0}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:10px 14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.it.ok{border-left-color:var(--ok)}
+.it .h{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.it .k{font-weight:700;color:var(--ink)}
+.it .jp{font-family:var(--jp);font-size:18px}
+.it .x{font-size:14px;color:var(--muted)}
+.choose{display:grid;gap:10px}
+.choose .btn{text-align:left;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.choose small{font-weight:500;opacity:.8;font-size:13px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--indigo);animation:s 1s linear infinite;flex:none}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <h1 id="title">1권 어휘 플래시</h1>
+  <div class="sub" id="sub">한국어 뜻을 보고 일본어 단어 고르기 · 🔊로 발음 듣기</div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-t="quiz" aria-selected="true">퀴즈</button>
+    <button role="tab" data-t="note" aria-selected="false">1권 어휘 오답노트</button>
+  </nav>
+</div></header>
+<main id="main"><div class="panel"><div class="row" style="align-items:center"><div class="spin"></div><div>불러오는 중…</div></div></div></main>
+
+<script>
+const DATA = {"rows": [{"id": "わたし|나, 저", "j": "わたし", "m": "나, 저", "l": 3}, {"id": "あなた|당신", "j": "あなた", "m": "당신", "l": 3}, {"id": "がくせい|학생", "j": "がくせい", "m": "학생", "l": 3}, {"id": "かいしゃいん|회사원", "j": "かいしゃいん", "m": "회사원", "l": 3}, {"id": "せんせい|선생, 선생님", "j": "せんせい", "m": "선생, 선생님", "l": 3}, {"id": "いしゃ|의사", "j": "いしゃ", "m": "의사", "l": 3}, {"id": "かんこくじん|한국인", "j": "かんこくじん", "m": "한국인", "l": 3}, {"id": "にほんじん|일본인", "j": "にほんじん", "m": "일본인", "l": 3}, {"id": "ちゅうごくじん|중국인", "j": "ちゅうごくじん", "m": "중국인", "l": 3}, {"id": "ぎんこういん|은행원", "j": "ぎんこういん", "m": "은행원", "l": 3}, {"id": "しゅふ|주부", "j": "しゅふ", "m": "주부", "l": 3}, {"id": "ぐんじん|군인", "j": "ぐんじん", "m": "군인", "l": 3}, {"id": "だいがくいんせい|대학원생", "j": "だいがくいんせい", "m": "대학원생", "l": 3}, {"id": "だいがくせい|대학생", "j": "だいがくせい", "m": "대학생", "l": 3}, {"id": "かいしゃ|회사", "j": "かいしゃ", "m": "회사", "l": 3}, {"id": "かいいん|회원", "j": "かいいん", "m": "회원", "l": 3}, {"id": "しゃいん|사원", "j": "しゃいん", "m": "사원", "l": 3}, {"id": "しゃかい|사회", "j": "しゃかい", "m": "사회", "l": 3}, {"id": "ほん|책", "j": "ほん", "m": "책", "l": 4}, {"id": "かばん|가방", "j": "かばん", "m": "가방", "l": 4}, {"id": "しんぶん|신문", "j": "しんぶん", "m": "신문", "l": 4}, {"id": "じしょ|사전", "j": "じしょ", "m": "사전", "l": 4}, {"id": "にほんご|일본어", "j": "にほんご", "m": "일본어", "l": 4}, {"id": "かんこくご|한국어", "j": "かんこくご", "m": "한국어", "l": 4}, {"id": "だれ|누구", "j": "だれ", "m": "누구", "l": 4}, {"id": "ともだち|친구", "j": "ともだち", "m": "친구", "l": 4}, {"id": "めがね|안경", "j": "めがね", "m": "안경", "l": 4}, {"id": "えんぴつ|연필", "j": "えんぴつ", "m": "연필", "l": 4}, {"id": "いす|의자", "j": "いす", "m": "의자", "l": 4}, {"id": "かさ|우산", "j": "かさ", "m": "우산", "l": 4}, {"id": "くつ|신발, 구두", "j": "くつ", "m": "신발, 구두", "l": 4}, {"id": "とけい|시계", "j": "とけい", "m": "시계", "l": 4}, {"id": "つくえ|책상", "j": "つくえ", "m": "책상", "l": 4}, {"id": "でんわ|전화", "j": "でんわ", "m": "전화", "l": 4}, {"id": "ざっし|잡지", "j": "ざっし", "m": "잡지", "l": 4}, {"id": "もの|물건", "j": "もの", "m": "물건", "l": 4}, {"id": "ほんしゃ|본사", "j": "ほんしゃ", "m": "본사", "l": 4}, {"id": "ほんもの|진품", "j": "ほんもの", "m": "진품", "l": 4}, {"id": "ちかく|근처", "j": "ちかく", "m": "근처", "l": 5}, {"id": "いま|지금", "j": "いま", "m": "지금", "l": 5}, {"id": "なんじ|몇 시", "j": "なんじ", "m": "몇 시", "l": 5}, {"id": "ごぜん|오전", "j": "ごぜん", "m": "오전", "l": 5}, {"id": "ごご|오후", "j": "ごご", "m": "오후", "l": 5}, {"id": "あした|내일", "j": "あした", "m": "내일", "l": 5}, {"id": "えいが|영화", "j": "えいが", "m": "영화", "l": 5}, {"id": "がっこう|학교", "j": "がっこう", "m": "학교", "l": 5}, {"id": "まえ|전, 앞", "j": "まえ", "m": "전, 앞", "l": 5}, {"id": "ゆうびんきょく|우체국", "j": "ゆうびんきょく", "m": "우체국", "l": 5}, {"id": "ぎんこう|은행", "j": "ぎんこう", "m": "은행", "l": 5}, {"id": "かいぎ|회의", "j": "かいぎ", "m": "회의", "l": 5}, {"id": "あと|후, 나중", "j": "あと", "m": "후, 나중", "l": 5}, {"id": "しょくじ|식사", "j": "しょくじ", "m": "식사", "l": 5}, {"id": "やくそく|약속", "j": "やくそく", "m": "약속", "l": 5}, {"id": "とても|매우, 아주", "j": "とても", "m": "매우, 아주", "l": 5}, {"id": "ちゅうがくせい|중학생", "j": "ちゅうがくせい", "m": "중학생", "l": 5}, {"id": "しょうがくせい|초등학생", "j": "しょうがくせい", "m": "초등학생", "l": 5}, {"id": "でんわばんごう|전화번호", "j": "でんわばんごう", "m": "전화번호", "l": 5}, {"id": "たんじょうび|생일", "j": "たんじょうび", "m": "생일", "l": 6}, {"id": "なんがつ|몇 월", "j": "なんがつ", "m": "몇 월", "l": 6}, {"id": "なんにち|며칠", "j": "なんにち", "m": "며칠", "l": 6}, {"id": "なんようび|무슨 요일", "j": "なんようび", "m": "무슨 요일", "l": 6}, {"id": "きのう|어제", "j": "きのう", "m": "어제", "l": 6}, {"id": "きょう|오늘", "j": "きょう", "m": "오늘", "l": 6}, {"id": "せんしゅう|지난주", "j": "せんしゅう", "m": "지난주", "l": 6}, {"id": "こんしゅう|이번주", "j": "こんしゅう", "m": "이번주", "l": 6}, {"id": "らいしゅう|다음주", "j": "らいしゅう", "m": "다음주", "l": 6}, {"id": "きょねん|작년, 지난해", "j": "きょねん", "m": "작년, 지난해", "l": 6}, {"id": "ことし|올해", "j": "ことし", "m": "올해", "l": 6}, {"id": "らいねん|내년, 다음해", "j": "らいねん", "m": "내년, 다음해", "l": 6}, {"id": "なつやすみ|여름방학, 여름휴가", "j": "なつやすみ", "m": "여름방학, 여름휴가", "l": 6}, {"id": "ふゆやすみ|겨울방학, 겨울휴가", "j": "ふゆやすみ", "m": "겨울방학, 겨울휴가", "l": 6}, {"id": "まつり|축제", "j": "まつり", "m": "축제", "l": 6}, {"id": "あさって|모레", "j": "あさって", "m": "모레", "l": 6}, {"id": "だいがく|대학", "j": "だいがく", "m": "대학", "l": 6}, {"id": "にちようび|일요일", "j": "にちようび", "m": "일요일", "l": 6}, {"id": "げつようび|월요일", "j": "げつようび", "m": "월요일", "l": 6}, {"id": "かようび|화요일", "j": "かようび", "m": "화요일", "l": 6}, {"id": "すいようび|수요일", "j": "すいようび", "m": "수요일", "l": 6}, {"id": "もくようび|목요일", "j": "もくようび", "m": "목요일", "l": 6}, {"id": "きんようび|금요일", "j": "きんようび", "m": "금요일", "l": 6}, {"id": "どようび|토요일", "j": "どようび", "m": "토요일", "l": 6}, {"id": "ほんぶん|본문", "j": "ほんぶん", "m": "본문", "l": 6}, {"id": "さくぶん|작문", "j": "さくぶん", "m": "작문", "l": 6}, {"id": "ぶんがく|문학", "j": "ぶんがく", "m": "문학", "l": 6}, {"id": "ぶんか|문화", "j": "ぶんか", "m": "문화", "l": 6}, {"id": "てんいん|점원", "j": "てんいん", "m": "점원", "l": 7}, {"id": "ぜんぶ|전부", "j": "ぜんぶ", "m": "전부", "l": 7}, {"id": "しゅみ|취미", "j": "しゅみ", "m": "취미", "l": 7}, {"id": "えいご|영어", "j": "えいご", "m": "영어", "l": 7}, {"id": "みせ|가게", "j": "みせ", "m": "가게", "l": 7}, {"id": "ちょっと|좀, 약간", "j": "ちょっと", "m": "좀, 약간", "l": 7}, {"id": "たかい|비싸다", "j": "たかい", "m": "비싸다", "l": 7}, {"id": "いい|좋다", "j": "いい", "m": "좋다", "l": 7}, {"id": "やすい|싸다", "j": "やすい", "m": "싸다", "l": 7}, {"id": "かわいい|귀엽다", "j": "かわいい", "m": "귀엽다", "l": 7}, {"id": "しょくどう|식당", "j": "しょくどう", "m": "식당", "l": 7}, {"id": "りょうり|요리", "j": "りょうり", "m": "요리", "l": 7}, {"id": "かいしょく|회식", "j": "かいしょく", "m": "회식", "l": 7}, {"id": "しょくりょう|식료", "j": "しょくりょう", "m": "식료", "l": 7}, {"id": "べんきょう|공부", "j": "べんきょう", "m": "공부", "l": 8}, {"id": "てんき|날씨", "j": "てんき", "m": "날씨", "l": 8}, {"id": "さいきん|최근", "j": "さいきん", "m": "최근", "l": 8}, {"id": "へや|방", "j": "へや", "m": "방", "l": 8}, {"id": "おいしい|맛있다", "j": "おいしい", "m": "맛있다", "l": 8}, {"id": "まずい|맛없다", "j": "まずい", "m": "맛없다", "l": 8}, {"id": "ひろい|넓다", "j": "ひろい", "m": "넓다", "l": 8}, {"id": "せまい|좁다", "j": "せまい", "m": "좁다", "l": 8}, {"id": "むずかしい|어렵다", "j": "むずかしい", "m": "어렵다", "l": 8}, {"id": "やさしい|쉽다", "j": "やさしい", "m": "쉽다", "l": 8}, {"id": "おもしろい|재미있다", "j": "おもしろい", "m": "재미있다", "l": 8}, {"id": "あまり|별로", "j": "あまり", "m": "별로", "l": 8}, {"id": "ちゅうごくご|중국어", "j": "ちゅうごくご", "m": "중국어", "l": 8}, {"id": "やさしい|자상하다, 상냥하다", "j": "やさしい", "m": "자상하다, 상냥하다", "l": 8}, {"id": "りんご|사과", "j": "りんご", "m": "사과", "l": 8}, {"id": "みかん|귤", "j": "みかん", "m": "귤", "l": 8}, {"id": "せがたかい|키가 크다", "j": "せがたかい", "m": "키가 크다", "l": 8}, {"id": "せがひくい|키가 작다", "j": "せがひくい", "m": "키가 작다", "l": 8}, {"id": "りょこう|여행", "j": "りょこう", "m": "여행", "l": 8}, {"id": "はる|봄", "j": "はる", "m": "봄", "l": 8}, {"id": "なつ|여름", "j": "なつ", "m": "여름", "l": 8}, {"id": "あき|가을", "j": "あき", "m": "가을", "l": 8}, {"id": "ふゆ|겨울", "j": "ふゆ", "m": "겨울", "l": 8}, {"id": "あたたかい|따뜻하다", "j": "あたたかい", "m": "따뜻하다", "l": 8}, {"id": "あつい|덥다", "j": "あつい", "m": "덥다", "l": 8}, {"id": "すずしい|서늘하다, 시원하다", "j": "すずしい", "m": "서늘하다, 시원하다", "l": 8}, {"id": "さむい|춥다", "j": "さむい", "m": "춥다", "l": 8}, {"id": "あたらしい|새롭다", "j": "あたらしい", "m": "새롭다", "l": 8}, {"id": "ふるい|오래되다", "j": "ふるい", "m": "오래되다", "l": 8}, {"id": "くるま|차, 자동차", "j": "くるま", "m": "차, 자동차", "l": 8}, {"id": "あかい|빨갛다", "j": "あかい", "m": "빨갛다", "l": 8}, {"id": "おおきい|크다", "j": "おおきい", "m": "크다", "l": 8}, {"id": "ちいさい|작다", "j": "ちいさい", "m": "작다", "l": 8}, {"id": "たのしい|즐겁다", "j": "たのしい", "m": "즐겁다", "l": 8}, {"id": "かみ|머리카락", "j": "かみ", "m": "머리카락", "l": 8}, {"id": "ながい|길다", "j": "ながい", "m": "길다", "l": 8}, {"id": "みじかい|짧다", "j": "みじかい", "m": "짧다", "l": 8}, {"id": "いちばん|가장, 제일", "j": "いちばん", "m": "가장, 제일", "l": 8}, {"id": "なかがいい|사이가 좋다", "j": "なかがいい", "m": "사이가 좋다", "l": 8}, {"id": "むし|무시", "j": "むし", "m": "무시", "l": 8}, {"id": "むり|무리", "j": "むり", "m": "무리", "l": 8}, {"id": "むりょう|무료", "j": "むりょう", "m": "무료", "l": 8}, {"id": "むち|무지", "j": "むち", "m": "무지", "l": 8}, {"id": "はじめて|처음", "j": "はじめて", "m": "처음", "l": 8}, {"id": "すきだ|좋아하다", "j": "すきだ", "m": "좋아하다", "l": 9}, {"id": "じょうずだ|잘하다, 능숙하다", "j": "じょうずだ", "m": "잘하다, 능숙하다", "l": 9}, {"id": "すいえい|수영", "j": "すいえい", "m": "수영", "l": 9}, {"id": "ほう|쪽, 편", "j": "ほう", "m": "쪽, 편", "l": 9}, {"id": "しゃしん|사진", "j": "しゃしん", "m": "사진", "l": 9}, {"id": "しあい|시합", "j": "しあい", "m": "시합", "l": 9}, {"id": "こうつう|교통", "j": "こうつう", "m": "교통", "l": 9}, {"id": "べんりだ|편리하다", "j": "べんりだ", "m": "편리하다", "l": 9}, {"id": "ふべんだ|불편하다", "j": "ふべんだ", "m": "불편하다", "l": 9}, {"id": "とし|도시", "j": "とし", "m": "도시", "l": 9}, {"id": "りっぱだ|훌륭하다", "j": "りっぱだ", "m": "훌륭하다", "l": 9}, {"id": "しんせつだ|친절하다", "j": "しんせつだ", "m": "친절하다", "l": 9}, {"id": "かんたんだ|간단하다", "j": "かんたんだ", "m": "간단하다", "l": 9}, {"id": "どんな|어떤, 어떠한", "j": "どんな", "m": "어떤, 어떠한", "l": 9}, {"id": "じょうぶだ|튼튼하다", "j": "じょうぶだ", "m": "튼튼하다", "l": 9}, {"id": "らくだ|편안하다", "j": "らくだ", "m": "편안하다", "l": 9}, {"id": "きれいだ|예쁘다, 깨끗하다", "j": "きれいだ", "m": "예쁘다, 깨끗하다", "l": 9}, {"id": "にぎやかだ|번화하다", "j": "にぎやかだ", "m": "번화하다", "l": 9}, {"id": "ゆうめいだ|유명하다", "j": "ゆうめいだ", "m": "유명하다", "l": 9}, {"id": "かしゅ|가수", "j": "かしゅ", "m": "가수", "l": 9}, {"id": "げんきだ|건강하다", "j": "げんきだ", "m": "건강하다", "l": 9}, {"id": "したしい|친하다", "j": "したしい", "m": "친하다", "l": 9}, {"id": "きらいだ|싫어하다", "j": "きらいだ", "m": "싫어하다", "l": 9}, {"id": "どくしょ|독서", "j": "どくしょ", "m": "독서", "l": 9}, {"id": "さんぽ|산책", "j": "さんぽ", "m": "산책", "l": 9}, {"id": "でんき|전기", "j": "でんき", "m": "전기", "l": 9}, {"id": "げんき|건강함", "j": "げんき", "m": "건강함", "l": 9}, {"id": "ほんき|본심, 진심", "j": "ほんき", "m": "본심, 진심", "l": 9}, {"id": "こうえん|공원", "j": "こうえん", "m": "공원", "l": 10}, {"id": "きょうしつ|교실", "j": "きょうしつ", "m": "교실", "l": 10}, {"id": "うえ|위", "j": "うえ", "m": "위", "l": 10}, {"id": "なか|안", "j": "なか", "m": "안", "l": 10}, {"id": "なんにんぐらい|몇 명 정도", "j": "なんにんぐらい", "m": "몇 명 정도", "l": 10}, {"id": "うけつけ|접수처, 카운터", "j": "うけつけ", "m": "접수처, 카운터", "l": 10}, {"id": "なんがい|몇 층", "j": "なんがい", "m": "몇 층", "l": 10}, {"id": "いっかい|1층", "j": "いっかい", "m": "1층", "l": 10}, {"id": "した|아래", "j": "した", "m": "아래", "l": 10}, {"id": "うしろ|뒤", "j": "うしろ", "m": "뒤", "l": 10}, {"id": "あいだ|사이", "j": "あいだ", "m": "사이", "l": 10}, {"id": "みぎ|오른쪽", "j": "みぎ", "m": "오른쪽", "l": 10}, {"id": "ひだり|왼쪽", "j": "ひだり", "m": "왼쪽", "l": 10}, {"id": "よこ|옆", "j": "よこ", "m": "옆", "l": 10}, {"id": "となり|옆, 이웃", "j": "となり", "m": "옆, 이웃", "l": 10}, {"id": "そば|옆, 근처", "j": "そば", "m": "옆, 근처", "l": 10}, {"id": "びょういん|병원", "j": "びょういん", "m": "병원", "l": 10}, {"id": "かいぎしつ|회의실", "j": "かいぎしつ", "m": "회의실", "l": 10}, {"id": "ほんや|서점, 책방", "j": "ほんや", "m": "서점, 책방", "l": 10}, {"id": "はなや|꽃집, 꽃가게", "j": "はなや", "m": "꽃집, 꽃가게", "l": 10}, {"id": "ねこ|고양이", "j": "ねこ", "m": "고양이", "l": 10}, {"id": "ほんだな|책장", "j": "ほんだな", "m": "책장", "l": 10}, {"id": "りょうきん|요금", "j": "りょうきん", "m": "요금", "l": 10}, {"id": "えき|역", "j": "えき", "m": "역", "l": 10}, {"id": "いえ|집", "j": "いえ", "m": "집", "l": 10}, {"id": "かれし|남자 친구", "j": "かれし", "m": "남자 친구", "l": 10}, {"id": "かのじょ|여자 친구", "j": "かのじょ", "m": "여자 친구", "l": 10}, {"id": "こいびと|애인", "j": "こいびと", "m": "애인", "l": 10}], "conflict": [["よこ|옆", "となり|옆, 이웃", "そば|옆, 근처"], ["げんき|건강함", "げんきだ|건강하다"], ["ちかく|근처", "そば|옆, 근처"]]};
+{
+const LOCAL = (() => { try { return !(typeof claude !== "undefined" && !!claude && typeof claude.use === "function"); } catch { return true; } })();
+function localDb() {
+  const KEY = "jp_book1_vocab_wrong", subs = [];
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; } };
+  const emit = () => { const d = read(); const snap = {docs: d ? [{id: "book1v", exists: true, data: () => d}] : [], metadata: {fromCache: false}}; subs.forEach((f) => f(snap)); };
+  return {collection: () => ({onSnapshot: (f) => { subs.push(f); setTimeout(emit, 0); }}),
+    doc: () => ({set: async (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} setTimeout(emit, 0); }})};
+}
+function localTts() {
+  if (!("speechSynthesis" in window)) return null;
+  let cb = () => {};
+  const pickVoice = () => speechSynthesis.getVoices().find((v) => (v.lang || "").toLowerCase().startsWith("ja"));
+  return {
+    speak: (lines) => new Promise((res) => {
+      speechSynthesis.cancel(); cb({state: "speaking"});
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.text); u.lang = "ja-JP"; u.rate = l.rate || 0.85;
+        const v = pickVoice(); if (v) u.voice = v;
+        const end = () => { if (i === lines.length - 1) { cb({state: "idle"}); res(); } };
+        u.onend = end; u.onerror = end; speechSynthesis.speak(u);
+      });
+    }),
+    onState: (f) => { cb = f; }, stop: () => speechSynthesis.cancel(),
+  };
+}
+const L = "ABCD", IDK = 9;
+const R = DATA.rows, BY = new Map(R.map((r) => [r.id, r]));
+const CONF = new Map(); for (const grp of DATA.conflict) for (const g of grp) CONF.set(g, new Set([...(CONF.get(g) || []), ...grp]));
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const S = {db: null, failed: false, got: false, wrong: null, pend: 0, err: "", tab: "quiz", run: null, t: null, ttsOff: false, speaking: null};
+const $ = (id) => document.getElementById(id);
+function el(tag, a, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); } for (const c of kids) if (c != null) e.append(c); return e; }
+function today() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toks(s) { return new Set(String(s).split(/[,/·()\s~～—]+/).filter((t) => t.length >= 2)); }
+function overlap(a, b) { for (const t of a) if (b.has(t)) return true; return false; }
+
+// ---------- 소리 ----------
+async function say(text, key) {
+  if (!S.t) { S.err = S.ttsOff ? "이 화면에서는 소리로 읽어 줄 수 없어요." : "읽어 주기를 준비하는 중이에요. 잠시 후 다시 눌러 주세요."; render(); return; }
+  S.speaking = key; S.err = ""; render();
+  try { await S.t.speak(Array.isArray(text) ? text.map((x) => ({text: x, language: "ja", rate: 0.85})) : [{text, language: "ja", rate: 0.85}]); }
+  catch (e) { const c = e && e.code; if (c === "not_granted") { S.ttsOff = true; S.t = null; S.err = "읽어 주기가 꺼져 있어요."; } else if (c === "rate_limited") S.err = "요청이 많아요. 잠깐 뒤에 다시 눌러 주세요."; }
+  if (S.speaking === key) S.speaking = null; render();
+}
+
+// ---------- 문제 ----------
+function makeQ(g) {
+  const it = BY.get(g), pt = toks(it.m), bad = CONF.get(g) || new Set([g]);
+  const pool = shuffle(R.filter((y) => y.id !== g && y.j !== it.j && !bad.has(y.id) && !overlap(toks(y.m), pt))), c = [], used = new Set([it.j]);
+  for (const y of pool) { if (c.length === 3) break; if (!used.has(y.j)) { used.add(y.j); c.push(y.id); } }
+  const o = shuffle([...c, g]);
+  return {g, o, a: o.indexOf(g)};
+}
+function start(kind) {
+  let keys;
+  if (kind === "review") keys = shuffle((S.wrong || []).map((x) => x.k).filter((k) => BY.has(k)));
+  else if (kind === "all") keys = shuffle(R.map((r) => r.id));
+  else keys = shuffle(R.map((r) => r.id)).slice(0, 10);
+  if (!keys.length) return;
+  S.run = {kind, qs: keys.map(makeQ), picks: keys.map(() => -1), show: -1, added: 0, removed: 0};
+  S.tab = "quiz"; render(); window.scrollTo(0, 0);
+}
+const chain = {};
+function save() {
+  const list = [...S.wrong]; S.pend++;
+  chain.w = (chain.w || Promise.resolve()).then(() => S.db.doc("wrong/book1v").set({items: list}))
+    .then(() => { S.err = ""; }, () => { S.err = "오답노트에 저장하지 못했어요. 인터넷 연결을 확인해 주세요."; })
+    .finally(() => { S.pend--; render(); });
+}
+function answer(i, p) {
+  const run = S.run; if (!run || run.picks[i] !== -1) return;
+  run.picks[i] = p; const q = run.qs[i], ok = p === q.a;
+  const list = [...(S.wrong || [])], at = list.findIndex((x) => x.k === q.g);
+  if (!ok && run.kind !== "review") { if (at >= 0) list[at] = {k: q.g, d: today(), n: (list[at].n || 1) + 1}; else list.push({k: q.g, d: today(), n: 1}); run.added++; S.wrong = list; save(); }
+  else if (ok && run.kind === "review" && at >= 0) { list.splice(at, 1); run.removed++; S.wrong = list; save(); }
+  run.show = i; render();
+}
+
+// ---------- 화면 ----------
+function render() {
+  for (const b of $("tabs").children) {
+    b.setAttribute("aria-selected", String(b.dataset.t === S.tab));
+    const old = b.querySelector(".n"); if (old) old.remove();
+    if (b.dataset.t === "note" && S.wrong && S.wrong.length) b.append(el("span", {class: "n", text: String(S.wrong.length)}));
+  }
+  const main = $("main"); main.replaceChildren();
+  if (!S.db || !S.got) {
+    main.append(el("div", {class: "panel"}, S.failed ? el("div", {text: "이 화면에서는 오답노트에 접근할 수 없어요. claude.ai 앱이나 웹에서 로그인한 상태로 열어 주세요."})
+      : el("div", {class: "row", style: "align-items:center"}, el("div", {class: "spin"}), el("div", {text: "불러오는 중…"}))));
+    return;
+  }
+  if (S.err) main.append(el("div", {class: "warn", text: S.err}));
+  if (S.tab === "note") return renderNote(main);
+  const run = S.run;
+  if (!run) return renderStart(main);
+  if (run.show >= 0) return renderQ(main, run.show, true);
+  const i = run.picks.indexOf(-1);
+  if (i < 0) return renderResult(main);
+  renderQ(main, i, false);
+}
+function renderStart(main) {
+  const n = (S.wrong || []).filter((x) => BY.has(x.k)).length;
+  $("title").textContent = "1권 어휘 플래시"; $("sub").textContent = `1권 단어 ${R.length}개 · 한국어 뜻을 보고 일본어 고르기`;
+  const box = el("div", {class: "choose"},
+    el("button", {class: "btn", onclick: () => start("ten")}, "랜덤 10문제", el("small", {text: "틀리면 오답노트에 저장"})),
+    el("button", {class: "btn ghost", onclick: () => start("all")}, `전체 ${R.length}문제`, el("small", {text: "1권 단어 모두"})),
+    el("button", {class: "btn ghost", disabled: n ? null : true, onclick: () => start("review")}, `오답 복습 ${n}문제`, el("small", {text: n ? "맞히면 오답노트에서 빠져요" : "오답노트가 비어 있어요"})));
+  main.append(el("div", {class: "panel"}, el("div", {text: "어떻게 풀까요?"}), box,
+    el("div", {class: "note", text: LOCAL
+      ? "보기 오른쪽 🔊를 누르면 그 단어를 일본어로 읽어 줘요(기기의 일본어 음성 사용). 내려받은 파일에서는 틀린 문제가 이 브라우저에만 저장되고, 오답노트.xlsx에는 반영되지 않아요."
+      : "보기 오른쪽 🔊를 누르면 그 단어를 일본어로 읽어 줘요. 틀린 문제는 PC의 오답노트.xlsx '1권 어휘' 시트에 1시간 안에 반영돼요."})));
+}
+function renderQ(main, i, revealed) {
+  const run = S.run, n = run.qs.length, done = run.picks.filter((x) => x !== -1).length, q = run.qs[i], it = BY.get(q.g), pick = run.picks[i];
+  $("title").textContent = run.kind === "review" ? "1권 어휘 오답 복습" : "1권 어휘 플래시"; $("sub").textContent = `${done}/${n} 풀었어요`;
+  const fill = el("div", {class: "fill"}); fill.style.width = (done / n * 100) + "%";
+  main.append(el("div", {class: "prog"}, el("div", {class: "track"}, fill), el("span", {text: `${done}/${n}`})));
+  main.append(el("div", {class: "cardw"}, el("div", {class: "rings", "aria-hidden": "true"}, el("i"), el("i"), el("i")),
+    el("div", {class: "card"}, el("span", {class: "tag", text: `${it.l}과`}), el("p", {class: "prompt", text: it.m}), el("div", {class: "ask", text: "일본어 단어는?"}))));
+  const opts = el("div", {class: "opts", role: "group", "aria-label": "보기"});
+  q.o.forEach((g, j) => {
+    const o = BY.get(g); let cls = "opt";
+    if (revealed) cls += j === q.a ? " ok" : j === pick ? " bad" : " dim";
+    const spk = el("button", {class: "spk" + (S.speaking === "o" + i + j ? " on" : ""), "aria-label": o.j + " 발음 듣기", onclick: (e) => { e.stopPropagation(); say(o.j, "o" + i + j); }});
+    spk.innerHTML = SPK;
+    opts.append(el("div", {class: cls},
+      el("button", {class: "pick", disabled: revealed, onclick: () => answer(i, j)}, el("span", {class: "L", text: L[j]}), el("span", {class: "t", lang: "ja", text: o.j})),
+      S.ttsOff ? null : spk));
+  });
+  main.append(opts);
+  if (!revealed) { main.append(el("div", {class: "row"}, el("button", {class: "btn ghost", onclick: () => answer(i, IDK), text: "모르겠어요"}))); return; }
+  const ok = pick === q.a;
+  const msg = ok ? (run.kind === "review" ? "정답! 오답노트에서 지웠어요." : "정답!") : (run.kind === "review" ? "아직 헷갈려요. 오답노트에 그대로 둘게요." : "오답노트에 적어 뒀어요.");
+  const fb = el("div", {class: "fb " + (ok ? "ok" : "bad")}, el("b", {text: (ok ? "○ " : "× ") + msg}),
+    el("div", {class: "jp", text: `정답 ${L[q.a]}. ${it.j}`}), el("div", {class: "x", text: `${it.m} · ${it.l}과`}));
+  if (!S.ttsOff) fb.append(el("button", {class: "exb", onclick: () => say(it.j, "ex" + i), text: S.speaking === "ex" + i ? "🔊 읽는 중…" : "🔊 다시 듣기"}));
+  main.append(fb);
+  const last = run.picks.every((x) => x !== -1);
+  main.append(el("div", {class: "row"}, el("button", {class: "btn", onclick: () => { run.show = -1; render(); window.scrollTo(0, 0); }, text: last ? "결과 보기" : "다음 문제 →"})));
+}
+function renderResult(main) {
+  const run = S.run, n = run.qs.length, score = run.qs.filter((q, j) => run.picks[j] === q.a).length;
+  $("title").textContent = "결과"; $("sub").textContent = `${score}/${n}점`;
+  main.append(el("div", {class: "panel"},
+    el("div", {class: "score"}, el("div", {class: "big"}, String(score), el("span", {text: " / " + n})), el("div", {class: "stamp", text: score === n ? "満点" : "採点"})),
+    el("div", {text: run.kind === "review" ? `맞힌 ${run.removed}문제는 오답노트에서 지웠어요.` : (run.added ? `틀린 ${run.added}문제는 1권 어휘 오답노트에 적었어요.` : "모두 맞혔어요!")}),
+    el("div", {class: "note", text: `지금 1권 어휘 오답노트: ${(S.wrong || []).length}개`}),
+    el("div", {class: "row"}, el("button", {class: "btn", onclick: () => { S.run = null; render(); }, text: "처음으로"}))));
+  const wrong = run.qs.map((q, j) => [q, run.picks[j]]).filter(([q, p]) => p !== q.a);
+  if (wrong.length) {
+    main.append(el("h2", {text: "틀린 문제"})); const l = el("div", {class: "list"});
+    for (const [q, p] of wrong) { const it = BY.get(q.g); l.append(el("div", {class: "it"}, el("div", {class: "h"}, el("span", {class: "k", text: it.m}), el("span", {text: p === IDK ? "모르겠어요" : "내 답: " + BY.get(q.o[p]).j})), el("div", {class: "jp", text: it.j}))); }
+    main.append(l);
+  }
+}
+function renderNote(main) {
+  const list = (S.wrong || []).filter((x) => BY.has(x.k));
+  $("title").textContent = "1권 어휘 오답노트"; $("sub").textContent = `${list.length}개`;
+  if (!list.length) { main.append(el("div", {class: "panel"}, el("div", {text: "1권 어휘 오답노트가 비어 있어요. 퀴즈에서 틀린 단어가 여기에 모여요."}))); return; }
+  const l = el("div", {class: "list"});
+  [...list].sort((a, b) => (b.n || 1) - (a.n || 1) || String(b.d).localeCompare(String(a.d))).forEach((x) => {
+    const it = BY.get(x.k);
+    const spk = S.ttsOff ? null : el("button", {class: "exb", onclick: () => say(it.j, "n" + x.k), text: "🔊 듣기"});
+    l.append(el("div", {class: "it"}, el("div", {class: "h"}, el("span", {class: "k", text: it.m}), el("span", {text: `${x.n || 1}회 · ${String(x.d || "").slice(5)}`})),
+      el("div", {class: "jp", text: it.j}), el("div", {class: "x", text: `${it.l}과`}), spk));
+  });
+  main.append(l, el("div", {class: "note", text: "오답 복습에서 맞히면 여기서 빠져요."}));
+}
+for (const b of $("tabs").children) b.addEventListener("click", () => { S.tab = b.dataset.t; render(); window.scrollTo(0, 0); });
+
+(async () => {
+  const timer = setTimeout(() => { if (!S.db) { S.failed = true; render(); } }, 12000);
+  let db = null; try { db = LOCAL ? localDb() : await claude.use("db"); } catch { db = null; }
+  if (!db) { clearTimeout(timer); S.failed = true; render(); return; }
+  S.db = db; render();
+  db.collection("wrong").onSnapshot((snap) => {
+    if (!snap.metadata.fromCache && !S.got) {
+      S.got = true; clearTimeout(timer);
+      const d = snap.docs.find((x) => x.id === "book1v" && x.exists);
+      if (!d) { S.wrong = []; save(); }
+    }
+    if (S.pend === 0) { const d = snap.docs.find((x) => x.id === "book1v" && x.exists); if (d) S.wrong = JSON.parse(JSON.stringify(d.data().items || [])); else if (S.wrong == null && snap.metadata.fromCache) S.wrong = []; }
+    render();
+  }, () => { S.got = true; if (S.wrong == null) S.wrong = []; render(); });
+})();
+(async () => {
+  let t = null; try { t = LOCAL ? localTts() : await claude.use("tts"); } catch { t = null; }
+  if (!t) t = localTts();
+  if (!t) { S.ttsOff = true; render(); return; }
+  S.t = t; t.onState(({state}) => { if (state === "idle" && S.speaking) { S.speaking = null; render(); } });
+})();
+}
+</script>
+</body>
+</html>
